@@ -1,0 +1,7 @@
+/* Claude ekranı: Seslendirme ile aynı dil (ses.css); burada yalnız kendine özgü olan durur. */
+.tanit{padding:30px var(--kenar) 32px;border-bottom:4px solid var(--cizgi);display:grid;gap:18px}
+#baglanti .tanit h2{font-size:clamp(46px,calc(7.4vw/var(--yakin)),104px);line-height:.88;letter-spacing:-.015em}
+#baglanti .tanit p{font-size:19px;max-width:66ch}
+#baglanti .kalite .secenek:not(:has(span))::before{grid-row:1}
+#baglanti .dip{gap:8px;padding-top:26px}
+@media(max-width:360px){#baglanti .liste .ders{grid-template-columns:minmax(0,1fr);padding-right:12px}#baglanti .liste .ders button{grid-area:auto;justify-self:start}#baglanti .liste .hal{grid-area:auto}#baglanti .liste :is(b,.hal){overflow-wrap:anywhere}}

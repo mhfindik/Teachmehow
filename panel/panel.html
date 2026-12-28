@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ders iste</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Grandstander:wght@800&family=Lexend:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#17130f,#f6f1ea);--soluk:light-dark(#5b6568,#b9b0a5);--cizgi:light-dark(#d5dadb,#443c34);--kart:light-dark(#f3f4f4,#241f1a);--renk:#ff5a1f;--koyu:#17130f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.06;margin:0}p{margin:0}[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:start}:focus-visible{outline:3px solid #0a57d0;outline-offset:3px}
+.en{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+#ust{background:var(--renk);color:var(--koyu);transition:background .3s;padding-block:clamp(20px,3vw,34px) clamp(26px,3.4vw,44px)}
+#marka{font:700 20px/1 "Barlow Condensed",sans-serif}#ust h1{font-size:clamp(40px,5.4vw/var(--yakin,1),64px);margin-top:8px}
+label,legend{font-weight:700;font-size:20px;line-height:1.25;display:block;padding:0;margin-bottom:8px}fieldset{border:0;margin:0;padding:0}
+#kim{margin-top:22px}#kitleler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#kitleler button{background:#fff;color:var(--koyu);border-radius:10px;border:3px solid transparent;padding:14px 16px 12px;display:grid;gap:2px;align-content:start}#kitleler button[aria-pressed=true]{border-color:var(--koyu)}#kitleler button:hover{background:#fff8f3}
+#kitleler svg{width:100%;height:clamp(84px,10vw,132px)}#kitleler b{font:700 27px/1 "Barlow Condensed",sans-serif;margin-top:8px}#kitleler small{font-size:15px;line-height:1.3}
+#govde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(24px,4vw,60px);padding-block:clamp(24px,3.6vw,46px);align-items:start}
+#form{display:grid;gap:24px}#form input[type=text],#form textarea{width:100%;border:2px solid var(--ink);border-radius:8px;padding:12px 14px;background:var(--bg);font-size:17px}#form textarea{resize:vertical}
+.sec{display:flex;flex-wrap:wrap;gap:9px}.sec button{border:2px solid var(--ink);border-radius:8px;min-height:46px;padding:6px 16px;font-weight:600}.sec button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.not{color:var(--soluk);font-size:15.5px;margin-top:8px;max-width:60ch}.not.dikkat{color:var(--ink);font-weight:600}.ana{background:var(--ink);color:var(--bg);border-radius:8px;min-height:54px;padding:0 28px;font-weight:700;font-size:19px}.ana:disabled{opacity:.45}#sonuc{border-left:6px solid var(--renk);padding:4px 0 4px 16px}#sonuc b{display:block}#sonuc ol{margin:8px 0;padding-inline-start:22px;max-width:56ch}#sonuc li+li{margin-top:4px}#varolan{margin-top:14px;border-left:6px solid var(--renk);padding:2px 0 2px 14px;max-width:60ch}#varolan .alt{display:block}.alt{text-decoration:underline;text-underline-offset:4px;font-weight:600;min-height:44px}
+/* örnek sayfa */
+#ornek{position:sticky;top:18px}#ornek>h2{font-size:26px;margin-bottom:10px}#ekran{border-radius:16px;overflow:hidden;border:3px solid var(--koyu);box-shadow:0 10px 0 light-dark(#e6e8e8,#0c0a08)}
+.y{background:#fff;color:#17130f}.y .cubuk{background:#17130f;height:36px;display:flex;gap:4px;align-items:center;padding:0 14px}.y .cubuk i{height:9px;flex:1;max-width:40px;border-radius:2px;background:#6b625a}.y .cubuk i:first-child{background:#ff5a1f}.y .ic{padding:18px 20px 22px}.y h3{font-size:30px}.y .soru{font-weight:700;font-size:19px;margin:10px 0}.y p{max-width:54ch;margin-top:8px}
+.sik{display:flex;gap:12px;width:100%;align-items:center;border:2px solid #17130f;border-radius:6px;padding:10px 13px;margin-top:8px;font-weight:600;background:#fff;line-height:1.35}.sik.dogru{background:#dff3e7;border-color:#0b7a43}.sik.yanlis{background:#fbe3e0;border-color:#b3221b}
+.hz{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;width:100%;line-height:1.3;margin-top:6px}.hz::before{content:"?";flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #ff5a1f;display:grid;place-items:center;font-size:15px}.hz[aria-expanded=true]::before{background:#ff5a1f}.cvp{padding:0 0 4px 36px;font-size:16px}
+.don{margin-top:12px;border-radius:8px;padding:11px 14px;background:#fff1e6}.don.iyi{background:#dff3e7}
+.c{background:#3b4250;color:#212735;font:500 17px/1.45 Lexend,system-ui,sans-serif;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}.c h3{font:800 23px/1.1 Grandstander,sans-serif}.c .balon{background:#fff;border-radius:20px;padding:14px 16px 16px;position:relative;align-self:start}.c .balon::after{content:"";position:absolute;left:34px;bottom:-15px;border:16px solid transparent;border-top-color:#fff;border-bottom:0}.c .soru{font-weight:600;margin-top:8px}.c p{margin-top:6px}.c .mino{width:86px;margin:18px 0 -8px 8px}.c .sik{border:0;border-radius:16px;min-height:56px;box-shadow:0 4px 0 rgb(20 25 35/.4)}.c .hz::before{background:#6bb7ff;border:0;width:28px;height:28px}.c .hz[aria-expanded=true]::before{background:#ffd433}.c .don{grid-column:1/-1;border-radius:14px;background:#fff0bf;margin:0}.c .don.iyi{background:#d8f6e2}.c .don .alt{color:#0a4a9e;margin-top:4px}
+.elle{align-self:center}.elle i{display:block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 32% 34%,#6b3d17 0 2px,transparent 2.6px),radial-gradient(circle at 66% 44%,#6b3d17 0 2px,transparent 2.6px),radial-gradient(circle at 44% 70%,#6b3d17 0 2px,transparent 2.6px),#e0a566;box-shadow:inset 0 0 0 1.5px #b87637}
+.orta{background:#f0f8ff;border-radius:16px;min-height:72px;padding:12px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-content:center}.tabaklar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.tabak{display:grid;justify-items:center;gap:6px;color:#fff;padding:0}.tabak span{width:100%;max-width:104px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 62%,#dfe6f1 63% 66%,#fff 67%);display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:center;padding:15%;box-shadow:0 4px 0 rgb(20 25 35/.35)}.tabak i{width:15px;height:15px}
+.sira{color:#fff;font-weight:600;text-align:center}.sira b{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:12px;background:#fff;color:#212735;font:800 24px Grandstander,sans-serif;padding-top:4px;margin-left:6px}.cember{position:relative;aspect-ratio:1.35;margin-top:10px}.cember::before,.cember::after{content:"";position:absolute;top:0;width:59%;height:79.65%;border-radius:50%;mix-blend-mode:multiply}.cember{isolation:isolate;background:#fff;border-radius:18px}.cember::before{left:2%;top:3%;background:#ffd433}.cember::after{right:2%;top:3%;background:#8cc6ff}
+.cember button{position:absolute;z-index:1;top:14%;height:58%;display:flex;flex-wrap:wrap;gap:4px;align-content:center;justify-content:center;color:#212735;font-weight:600;font-size:15px}.cember button b{font:800 24px/1 Grandstander,sans-serif;background:#fff;border-radius:9px;padding:7px 8px 2px}.b-a{left:5%;width:32%}.b-ab{left:40%;width:20%}.b-b{left:63%;width:32%}.cember .b-dis{left:0;right:0;top:auto;bottom:0;height:17%;gap:9px;align-items:center}.cember .b-dis b{font-size:17px;padding:4px 7px 0;box-shadow:0 0 0 2px #dfe6f1}
+#bilgi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin:18px 0 0;padding:0;list-style:none}#bilgi li{border-top:1px solid var(--cizgi);padding:9px 0}#bilgi b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+/* listeler */
+.liste{border-top:3px solid var(--ink);padding-block:clamp(22px,3vw,36px)}.liste h2{font-size:clamp(28px,3.2vw/var(--yakin,1),38px)}.liste>.en>p{max-width:66ch;margin:6px 0 14px}.satir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;border-top:1px solid var(--cizgi);padding:14px 0;align-items:start}.satir b{font-size:18px}.satir p{max-width:74ch}.satir .soluk{color:var(--soluk);font-size:15.5px}.satir .dug{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}.durum{display:inline-block;background:var(--kart);border-radius:5px;padding:1px 9px;font-weight:600;font-size:15px;margin-right:8px}.durum.hazir{background:#dff3e7;color:#0b5c33}.bos{background:var(--kart);border-radius:10px;padding:18px 20px;max-width:74ch}
+@media(max-width:900px){#govde{grid-template-columns:minmax(0,1fr)}#ornek{position:static}#kitleler{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.c{grid-template-columns:minmax(0,1fr)}.c .mino{width:58px;margin:14px 0 -4px 14px}#bilgi{gap:0 16px}.satir{grid-template-columns:minmax(0,1fr)}.satir .dug{justify-content:flex-start}#kitleler button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="ust"><div class="en"><p id="marka">Teachmehow</p><h1>Ders iste</h1>
+<fieldset id="kim"><legend>Kim öğrenecek?</legend><div id="kitleler"></div></fieldset></div></header>
+<main>
+<div class="en" id="govde">
+<form id="form" autocomplete="off">
+<div><label for="konu">Ne öğrenilecek?</label><input type="text" id="konu" maxlength="160" placeholder="Örneğin: kesirler, ilk yardım"><p class="not" id="konunot"></p><div class="sec" id="hazirlar" style="margin-top:10px"></div><p id="varolan" hidden></p></div>
+<fieldset><legend>Konuyu ne kadar biliyor?</legend><div class="sec" id="duzeyler"></div><p class="not" id="duzeynot"></p></fieldset>
+<div><label for="not">Eklemek istediğiniz</label><textarea id="not" rows="3" maxlength="600" placeholder="Neyi mutlaka öğrensin, nerede kullanacak, neyi bilerek bırakalım? Boş bırakabilirsiniz."></textarea></div>
+<div><button class="ana" id="kaydet" type="submit">İsteği kaydet</button><p class="not" id="tutar"></p></div>
+<div id="sonuc" role="status" hidden></div>
+</form>
+<section id="ornek" aria-label="Örnek ders sayfası"><h2 id="ornekbas"></h2><div id="ekran"></div><ul id="bilgi"></ul></section>
+</div>
+<section class="liste"><div class="en"><h2>İstekleriniz</h2><p id="istekaciklama">Kaydettiğiniz istek kendiliğinden başlamaz; Claude'a söylersiniz. Konu hazırsa önce tutarını söyler, onayınızı bekler. Hazır değilse önce kaynağı, çocuk dersinde etkinlikleri de hazırlanır; tutar ondan sonra söylenir.</p><div id="istekler"></div></div></section>
+<section class="liste"><div class="en"><h2>Derslerden gelen görüşler</h2><p>Ders bitince "nasıldı?" sorusuna verilen cevaplar burada birikir ve benzer dersler hazırlanırken kullanılır. Kullanılmasını istemediğinizi çıkarabilirsiniz.</p><div id="gorusler"></div></div></section>
+</main>
+<script>
+{
+const V = /*VERI*/null
+const $ = (i) => document.getElementById(i), yap = (e, s, t) => { const x = document.createElement(e); if (s) x.className = s; if (t != null) x.textContent = t; if (e === 'button') x.type = 'button'; return x }
+// ---- her yaşın kendi nesnesi: küpler, top ile defter, kulaklık, kart ile bardak
+const RESIM = {
+  '7-9': '<rect x="18" y="66" width="52" height="52" rx="7" fill="#6bb7ff"/><path d="M58 66h12v52H58z" fill="#3f8fe0"/><rect x="76" y="66" width="52" height="52" rx="7" fill="#4ecb86"/><path d="M116 66h12v52h-12z" fill="#2fa566"/><rect x="47" y="11" width="52" height="52" rx="7" fill="#ffd433"/><path d="M87 11h12v52H87z" fill="#e0ac00"/><path d="M60 47l9-24h4l9 24M64 39h14" fill="none" stroke="#212735" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39" cy="92" r="9" fill="none" stroke="#212735" stroke-width="4.5"/><path d="M88 82h20M98 82v22" stroke="#212735" stroke-width="4.5" stroke-linecap="round"/>',
+  '10-13': '<path d="M66 24h64v88H66z" fill="#ff7fb0"/><path d="M66 24h12v88H66z" fill="#d9558b"/><path d="M90 44h28M90 58h28M90 72h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="84" r="33" fill="#fff" stroke="#212735" stroke-width="4"/><path d="M50 68l15 11-6 18H41l-6-18z" fill="#212735"/><path d="M50 52v16M65 79l16-5M59 97l9 14M41 97l-9 14M35 79l-16-5" stroke="#212735" stroke-width="4"/>',
+  '14-17': '<path d="M28 82V70a45 45 0 0 1 90 0v12" fill="none" stroke="#212735" stroke-width="10" stroke-linecap="round"/><rect x="17" y="74" width="27" height="42" rx="12" fill="#ff7fb0"/><rect x="102" y="74" width="27" height="42" rx="12" fill="#ff7fb0"/><path d="M34 76h10v38H34zM102 76h10v38h-10z" fill="#d9558b"/><path d="M60 92v-14M73 98V72M86 92v-14" stroke="#6bb7ff" stroke-width="7" stroke-linecap="round"/>',
+  yetiskin: '<path d="M50 8h12l8 22H42zM92 8H80l-8 22h28z" fill="#0a57d0"/><rect x="34" y="30" width="78" height="84" rx="9" fill="#fff" stroke="#17130f" stroke-width="5"/><rect x="60" y="24" width="26" height="12" rx="4" fill="#17130f"/><circle cx="73" cy="60" r="12" fill="#ff5a1f"/><path d="M52 91a21 17 0 0 1 42 0z" fill="#ff5a1f"/><path d="M52 102h42" stroke="#b4bcbe" stroke-width="5" stroke-linecap="round"/>' }
+const RENK = { '7-9': '#ffd433', '10-13': '#6bb7ff', '14-17': '#ff8fba', yetiskin: '#ff5a1f' }
+const ORNEK = {
+  '7-9': { bas: 'Kurabiye paylaşımı', metin: ['12 kurabiye var. Ali, Ece ve Can eşit paylaşacak.'], hz: ['Eşit ne demek?', 'Herkes aynı sayıda alır. Kimseninki fazla olmaz.'], soru: 'Tabağa dokun, bir kurabiye gitsin. Hepsini dağıt.', elle: 'paylas' },
+  '10-13': { bas: 'İki çember', metin: ['Sarı çembere tek sayılar girer. Mavi çembere 3’ün katları girer.'], hz: ['Bir sayı ikisine birden girer mi?', 'Girer. İki özelliği de taşıyan sayı, çemberlerin üst üste geldiği yere konur.'], soru: 'Sıradaki sayıyı yerine koy.', elle: 'cember' },
+  '14-17': { bas: 'İki indirim üst üste', metin: ['Kulaklıkta önce yüzde 20 indirim var. Kasada, inen fiyattan yüzde 10 daha iniyor. Arkadaşın “toplam yüzde 30” diyor.'], hz: ['İkinci yüzde neyin yüzdesi?', 'İnen fiyatın. İlk indirimden sonra bütün değişti.'], soru: 'Toplam indirim yüzde kaç?', s: [['30', 0, 'Toplamak, iki yüzdeyi de aynı fiyattan alır. İkincisi inen fiyattan.'], ['28', 1, '100 lirayı izledin: önce 80, sonra 72. Yol budur.'], ['32', 0, 'İkinci indirim daha küçük bir tutardan; toplam 30’u geçemez.']] },
+  yetiskin: { bas: 'Ortalama yeter mi?', metin: ['Tedarikçi beş ölçümün ortalamasını gönderdi: 88. Şartnamede sınır 100 ve değerlendirmeye en kötü ölçüm esas.'], hz: ['Ortalama neyi gizler?', 'Tek tek sonuçları. Biri 120 olsa da ortalama sınırın altında kalabilir.'], soru: 'Bu bilgiyle kabul eder misiniz?', s: [['Ederim: 88, sınırın altında', 0, 'Sınır ortalamaya değil, en kötü ölçüme göre.'], ['Etmem: beş ölçümü tek tek isterim', 1, 'Kararı en kötü ölçüm verir; ortalama onu göstermez.'], ['Etmem: ortalama 100 olmalıydı', 0, '100 bir üst sınır; ona ulaşmak gerekmez.']] } }
+const MINO = '<svg viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="8" r="6" fill="#ff5a4a"/><path d="M60 12v12" stroke="#212735" stroke-width="4"/><rect x="6" y="46" width="12" height="28" rx="6" fill="#e0ac00"/><rect x="102" y="46" width="12" height="28" rx="6" fill="#e0ac00"/><rect x="14" y="22" width="92" height="76" rx="24" fill="#ffd433"/><rect x="26" y="36" width="68" height="48" rx="15" fill="#16323a"/><ellipse cx="46" cy="58" rx="6" ry="8" fill="#9ff3ec"/><ellipse cx="74" cy="58" rx="6" ry="8" fill="#9ff3ec"/><path d="M50 72q10 8 20 0" fill="none" stroke="#9ff3ec" stroke-width="4" stroke-linecap="round"/><path d="M34 104h52l6 24H28z" fill="#ffd433"/><circle cx="60" cy="116" r="6" fill="#16323a"/></svg>'
+const UYG = window.TMH || null  // Mac uygulamasının içindeyse: görüşler ve raftaki dersler oradan gelir (uygulama/ekran/raf.js)
+let K = 'yetiskin', D = 'biraz', KONU = '', db = null, ISTEK = [], GORUS = [], silinen = null
+const KT = () => V.kitleler[K], cocukMu = () => KT().hitap === 'sen'
+// ---- seçimler
+for (const id of Object.keys(V.kitleler)) { const b = yap('button'); b.dataset.k = id; b.innerHTML = `<svg viewBox="0 0 146 124" aria-hidden="true">${RESIM[id]}</svg>`; b.append(yap('b', '', V.kitleler[id].ad), yap('small', '', V.kitleler[id].kisa)); b.onclick = () => { K = id; ciz() }; $('kitleler').append(b) }
+// ---- yazılan söz hangi hazır konu? Türkçe harfsiz ("bolme"), ekli ("kümeyi"), içindeki işin adıyla ("kesişim") ya da ayrı ("R 118") yazılan da tanınır; sözler konu.json'dan gelir
+const elleMi = () => KT().oynatici === 'cocuk', kat = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/(?<!\p{L})(r|no)[\s.-]*(?=\d)/gu, 'r').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+const EK = '(?:y?[iaeu]|n?[iu]n|[dt]e(?:n)?|s[iu](?:n\\w*)?|ler\\w*|m\\w*|k|l[iu]\\w*)?', aniyor = (k, t) => (k.sozler.length ? k.sozler : [k.ad.split(':')[0]]).map(kat).some(x => new RegExp(`(?<![\\p{L}\\p{N}])${x}${/\d$/.test(x) ? '' : / /.test(x) ? '\\w*' : EK}(?![\\p{L}\\p{N}])`, 'u').test(t))
+// hal: bos | hazir | benzer (hazır olan bu mu, sorulur) | yas (hazır ama başka yaşa) | yok
+function bul(yazi, kitle = K) {
+  const t = kat(yazi), tam = t && V.konular.find(k => kat(k.ad) === t), B = !t ? [] : tam ? [tam] : V.konular.filter(k => aniyor(k, t)), h = B.find(k => k.kitleler.includes(kitle))
+  return !t ? { hal: 'bos' } : h ? { hal: tam ? 'hazir' : 'benzer', k: h } : B.length ? { hal: 'yas', k: B[0] } : { hal: 'yok' }
+}
+// Çocuk dersinde çocuk elle yapar. Etkinliği yazılmamış konuda ders test gibi çıkacağı için sistem onu hazırlamaz (tezgah/kitle.mjs); burada istek kaydedilmeden söylenir
+const once = () => elleMi() ? 'önce güvenilir kaynağı bulunur, elle yapılacak etkinlikleri hazırlanır' : 'önce güvenilir kaynağı bulunur', yasa = (k) => `önce bu yaşa göre kaynağı${elleMi() && !k.paket ? ' ve elle yapılacak etkinlikleri' : ''} hazırlanır`, yasAdi = (id) => V.kitleler[id].ad.toLocaleLowerCase('tr')
+const NOT = {
+  bos: () => `${V.konular.some(k => k.kitleler.includes(K)) ? 'Hazır konular aşağıda. Başka bir konu da yazabilirsiniz' : 'Bu yaş için hazır konu henüz yok. Konunuzu yazın'}; ${once()}.`,
+  hazir: ({ k }) => `“${k.ad}” hazır: ${elleMi() ? 'kaynağı da etkinlikleri de' : 'kaynağı'} var.`,
+  benzer: ({ k }) => `“${k.ad}” konusunu mu istiyorsunuz? O konu hazır; aşağıdaki düğmesine dokunun. Başka bir konuysa ${once()}.`,
+  yas: ({ k }) => `“${k.ad}” ${k.kitleler.map(yasAdi).join(' ve ')} için hazır, ${yasAdi(K)} için değil. Kaydederseniz ${yasa(k)}; ders ondan sonra yapılır.`,
+  yok: (_, s) => `“${s}” hazır konular arasında yok${elleMi() ? ', elle yapılacak etkinlikleri de yazılmadı' : ''}. Kaydederseniz ${once()}; ders ondan sonra yapılır.`,
+}
+// kaydettikten sonra ne olacağı
+const SONRA = { hazir: () => 'Önce tutarını söyler, onayınızı bekler.', benzer: ({ k }) => `Hazır olan “${k.ad}” konusuysa tutarını söyler; değilse ${once()}.`, yas: ({ k }) => `${yasa(k).replace(/^ö/, 'Ö')}; sonra tutarı söylenir, onayınız beklenir.`, yok: () => `${once().replace(/^ö/, 'Ö')}; sonra tutarı söylenir, onayınız beklenir.` }
+let notSaati = 0
+function notYaz() {
+  clearTimeout(notSaati); const s = $('konu').value.trim(), H = kat(s).length < 3 && bul(s).hal === 'yok' ? { hal: 'bos' } : bul(s), t = H.k && V.tahmin[`${H.k.id}|${K}`]
+  $('konunot').textContent = (UYG && UYGNOT[H.hal] || NOT[H.hal])(H, s); $('konunot').classList.toggle('dikkat', ['benzer', 'yas'].includes(H.hal) || (H.hal === 'yok' && elleMi()))
+  if (UYG) return tutarYaz(H, t)
+  $('tutar').textContent = H.hal === 'hazir' && t ? `Yaklaşık ${t.dolar} dolar tutar, ${t.dk} dakika sürer; kesin tutarı başlamadan önce söylenir. Kaydetmek para harcamaz.` : H.hal === 'benzer' && t ? `Kaydetmek para harcamaz. “${H.k.ad}” ise yaklaşık ${t.dolar} dolar tutar; başka bir konuysa tutarı hazırlık bitince söylenir.` : ['yas', 'yok'].includes(H.hal) ? `Kaydetmek para harcamaz. ${elleMi() ? 'Kaynağı ve etkinlikleri' : 'Kaynağı'} hazırlanınca tutarı söylenir.` : 'Kaydetmek para harcamaz. Tutarı, ders başlamadan önce söylenir.'
+}
+function ciz() {
+  const G = KT(); document.documentElement.style.setProperty('--renk', RENK[K]); UYG?.renk(RENK[K], '#17130f'); document.querySelectorAll('#kitleler button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === K))
+  $('duzeyler').textContent = ''; for (const [id, d] of Object.entries(V.duzeyler)) { const b = yap('button', '', cocukMu() ? d.ad_cocuk : d.ad); b.setAttribute('aria-pressed', id === D); b.onclick = () => { D = id; ciz() }; $('duzeyler').append(b) } $('duzeynot').textContent = V.duzeyler[D].etki
+  const H = bul($('konu').value), L = V.konular.filter(k => k.kitleler.includes(K)); KONU = H.hal === 'hazir' ? H.k.id : ''; $('konu').placeholder = 'Örneğin: ' + (elleMi() && L.length ? L[0].ad.toLocaleLowerCase('tr') : 'ilk yardım, kesirler')
+  $('hazirlar').replaceChildren(...L.map(k => { const b = yap('button', '', k.ad); b.setAttribute('aria-pressed', KONU === k.id); b.onclick = () => { if (UYG) sozuKoru(k); $('konu').value = k.ad; ciz() }; return b }))
+  { const d = UYG?.konuDersi(H.hal === 'benzer' ? H.k.id : KONU, K), p = $('varolan'); p.hidden = !d; if (d) p.textContent = `${H.hal === 'benzer' ? `“${H.k.ad}” konusunda` : 'Bu konuda'} bir dersiniz var: “${d.baslik}”. Yenisi onun yerine geçmez, yanına eklenir ve para tutar.` }
+  notYaz()
+  $('kaydet').disabled = !$('konu').value.trim(); if (UYG) isleriYaz(H); ornek()
+}
+// not, yazma durunca söylenir; her harfte "yok" demez. Alandan çıkınca hemen
+$('konu').oninput = () => { if (UYG) SOZUM = ''; const eski = KONU, H = bul($('konu').value); KONU = H.hal === 'hazir' ? H.k.id : ''; if (eski !== KONU) ciz(); else { clearTimeout(notSaati); notSaati = setTimeout(notYaz, 600) } $('kaydet').disabled = !$('konu').value.trim(); if (UYG) isleriYaz(H) }
+$('konu').onchange = notYaz
+// ---- örnek sayfa: aynı işin bu yaşa nasıl sorulduğu; dokununca o yaşın diliyle cevap verir
+function ornek() {
+  const o = ORNEK[K], G = KT(), c = G.oynatici === 'cocuk', E = yap('div', c ? 'c' : 'y'), sol = yap('div', c ? '' : 'ic'), balon = c ? yap('div', 'balon') : sol, sag = c ? yap('div') : sol; $('ornekbas').textContent = `${G.ad} için bir sayfa. Deneyin.`
+  if (!c) { const u = yap('div', 'cubuk'); for (let i = 0; i < 7; i++) u.append(yap('i')); E.append(u) }
+  balon.append(yap('h3', '', o.bas), ...o.metin.map(m => yap('p', '', m))); const h = yap('button', 'hz', o.hz[0]), hc = yap('p', 'cvp', o.hz[1]); hc.hidden = true; h.setAttribute('aria-expanded', 'false'); h.onclick = () => { hc.hidden = !hc.hidden; h.setAttribute('aria-expanded', !hc.hidden) }; balon.append(h, hc, yap('p', 'soru', o.soru))
+  const don = yap(o.elle ? 'div' : 'p', 'don'); don.hidden = true; don.setAttribute('role', 'status'); if (o.elle) sag.append(ELLE[o.elle](don)); else o.s.forEach(([m, d, g]) => { const b = yap('button', 'sik', m); b.onclick = () => { b.classList.add(d ? 'dogru' : 'yanlis'); don.className = 'don' + (d ? ' iyi' : ''); don.textContent = g; don.hidden = false }; sag.append(b) })
+  if (c) { sol.append(balon); const m = yap('div', 'mino'); m.innerHTML = MINO; sol.append(m); E.append(sol, sag, don) } else { sol.append(don); E.append(sol) } $('ekran').replaceChildren(E)
+  $('bilgi').replaceChildren(...G.bilgi.map(x => UYG && x[0] === 'Yazarak sorar' ? ['Hazır sorular', 'her sayfada; dokununca cevabı açılır'] : x).map(([a, b]) => { const l = yap('li'); l.append(yap('b', '', a), document.createTextNode(b)); return l }))
+}
+// ---- saklama: sayfanın veritabanı; yoksa bu tarayıcı
+const YER = 'tmh-panel', yerel = () => { try { return JSON.parse(localStorage.getItem(YER) || '[]') } catch { return [] } }, yerelYaz = (L) => localStorage.setItem(YER, JSON.stringify(L)), OKU = { istekler: '', gorusler: '' }, tarih = (t) => new Date(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })
+const sakla = async (r) => { if (db) return db.collection('istekler').add(r); const L = [...yerel(), { id: 'y' + Date.now(), ...r }]; yerelYaz(L); ISTEK = L; listele() }
+const degis = async (yol, id, r) => { if (UYG && yol === 'gorusler') { UYG.gorusKarari(id, !r.silindi); GORUS = UYG.gorusler(); return listele() } if (db && !yerel().some(x => x.id === id)) return db.doc(`${yol}/${id}`).update(r); yerelYaz(yerel().map(x => x.id === id ? { ...x, ...r } : x)); ISTEK = ISTEK.map(x => x.id === id ? { ...x, ...r } : x); listele(); tasi() }
+// sayfa açılırken, veritabanı gelmeden kaydedilen istekler oraya taşınır; taşınan yerelden silinir
+const tasi = async () => { if (!db) return; for (const { id, ...r } of yerel()) if (!r.silindi) try { await db.doc('istekler/' + id).set(r); yerelYaz(yerel().filter(x => x.id !== id)) } catch { return } }
+const sozu = (r) => `${UYG ? 'Teachmehow uygulamasındaki' : 'Paneldeki'} isteği hazırla: ${r.konuAd}, ${V.kitleler[r.kitle]?.ad || r.kitle}, ${duzeyAdi(r)}.`, duzeyAdi = (r) => { const d = V.duzeyler[r.duzey]; return d ? (V.kitleler[r.kitle]?.hitap === 'sen' ? d.ad_cocuk : d.ad).toLocaleLowerCase('tr') : '' }
+const kopyala = (metin, b) => { const eski = b.textContent; navigator.clipboard.writeText(metin).then(() => { b.textContent = 'Kopyalandı' }, () => { b.textContent = 'Kopyalanamadı' }).finally(() => setTimeout(() => { b.textContent = eski }, 2500)) }
+$('form').onsubmit = async (e) => {
+  e.preventDefault(); const ad = $('konu').value.trim(); if (!ad) return; if (UYG) return ISLER[0]?.(); const H = bul(ad), r = { konu: H.hal === 'hazir' ? H.k.id : '', ...(['benzer', 'yas'].includes(H.hal) ? { benzer: H.k.id } : {}), konuAd: ad, kitle: K, duzey: D, not: $('not').value.trim(), t: Date.now(), durum: 'yeni' }, S = $('sonuc'), sonra = SONRA[H.hal](H); $('kaydet').disabled = true
+  try { await sakla(r) } catch (h) { S.hidden = false; S.replaceChildren(yap('b', '', 'Kaydedilemedi'), document.createTextNode(h?.code === 'invalid_argument' ? 'Bu sayfaya yalnız sahibi istek yazabilir. Yazdıklarınız duruyor.' : 'Bağlantınızı denetleyip yeniden deneyin; yazdıklarınız duruyor.')); $('kaydet').disabled = false; return }
+  const b = yap('button', 'alt', 'Claude\'a söylenecek sözü kopyala'); b.onclick = () => kopyala(sozu(r), b); S.replaceChildren(yap('b', '', `“${ad}” kaydedildi`), document.createTextNode(`Claude'a söyleyin. ${sonra} `), document.createElement('br'), b); S.hidden = false; $('konu').value = ''; $('not').value = ''; ciz(); S.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); b.focus({ preventScroll: true })
+}
+// sonuç kutusu tek bir isteğindir: yeni isteğe başlanınca kapanır, eski sözü kopyalatmasın
+const sonucKapat = () => { $('sonuc').hidden = true }; $('form').addEventListener('input', sonucKapat); for (const i of ['kitleler', 'hazirlar', 'duzeyler']) $(i).addEventListener('click', sonucKapat)
+// kaydedilmemiş yazı, rafa gidip gelince kaybolmasın (yalnız uygulamada; sayfada claude.hot korur)
+const TASLAK = 'tmh~istek-taslagi', taslakYaz = () => { if (UYG) try { localStorage.setItem(TASLAK, JSON.stringify({ K, D, konu: $('konu').value, not: $('not').value, sozum: SOZUM, istek: FORM })) } catch {} }
+// ---- uygulamada: konusu hazır ders buradan hazırlatılır (uygulama/ekran/hazirla.js). Web'deki sayfada bu bölümün hiçbiri çalışmaz
+let FORM = '', SOZUM = '', ISLER = []  // FORM: bu yazının kaydedilmiş isteği (vazgeçip yeniden basınca ikinci istek açılmaz). SOZUM: konu düğmesine basmadan önce kişinin kendi yazdığı
+const sozuKoru = (k) => { const s = $('konu').value.trim(), H = bul(s); if (s && H.hal === 'benzer' && H.k.id === k.id) SOZUM = s; else if (s !== k.ad) SOZUM = '' }
+const UYGNOT = { benzer: ({ k }) => `“${k.ad}” konusunu mu istiyorsunuz? O konu hazır. Başka bir konuysa ${once()}.` }
+const SINIRI = 'Bu bir tahmindir; en çok ne kadar harcanacağını sonraki adımda siz yazarsınız.'
+const tutarYaz = (H, t) => {
+  const h = ['hazir', 'benzer'].includes(H.hal), d = h && UYG.konuDersi(H.k.id, K), ne = d ? 'Dersi açmak ücretsizdir. Yenisi' : H.hal === 'benzer' ? `“${H.k.ad}” dersi` : ''
+  $('tutar').textContent = h ? t ? `${ne ? ne + ' y' : 'Y'}aklaşık ${t.dolar} dolar tutar, ${t.dk} dakika sürer. ${SINIRI} Kaydetmek para harcamaz.` : `${d ? 'Dersi açmak ücretsizdir. ' : ''}Bu yaş için tutarını bilmiyoruz; en çok ne kadar harcanacağını sonraki adımda siz yazarsınız. Kaydetmek para harcamaz.` : H.hal === 'bos' ? 'Kaydetmek para harcamaz.' : `Kaydetmek para harcamaz. ${elleMi() ? 'Kaynağı ve etkinlikleri' : 'Kaynağı'} hazırlanınca tutarı söylenir.`
+}
+function isleriYaz(H) {
+  const bos = !$('konu').value.trim(), h = ['hazir', 'benzer'].includes(H.hal), d = h && UYG.konuDersi(H.k.id, K), b = H.hal === 'benzer', baska = ['Hayır, başka bir konu: sonraya kaydet', () => sonraya({ hal: 'yok', baska: H.k })]
+  const L = !h ? [['İsteği kaydet', () => sonraya(H)]] : [...(d ? [['Dersi aç', () => UYG.ac(d.id)], ['Yenisini hazırla', () => hazirlat(H)]] : [[b ? `Evet, “${H.k.ad}” dersini hazırla` : 'Dersi hazırla', () => hazirlat(H)]]), b ? baska : ['Sonraya kaydet', () => sonraya(H)]]
+  ISLER = L.map(x => x[1]); const K1 = $('kaydet'); let I = $('isler'); if (!I) { I = yap('div'); I.id = 'isler'; K1.before(I); I.append(K1); const s = yap('p', 'not'); s.id = 'sozum'; $('hazirlar').after(s) } if (K1.textContent !== L[0][0]) K1.textContent = L[0][0]
+  while (I.children.length > Math.max(1, L.length)) I.lastChild.remove(); L.slice(1).forEach(([ad], n) => { let x = I.children[n + 1]; if (!x) { x = yap('button', 'iki'); x.onclick = () => ISLER[n + 1]?.(); I.append(x) } if (x.textContent !== ad) x.textContent = ad; x.disabled = bos; x.className = n ? 'alt' : 'iki' }); $('sozum').hidden = !SOZUM; $('sozum').textContent = `Sizin sözünüz: “${SOZUM}”. Ders hazırlanırken o da okunur.`
+}
+// yazılanı istek olarak saklar; aynı form yeniden basılırsa aynı istek güncellenir
+const istekYaz = (H) => {
+  const h = ['hazir', 'benzer'].includes(H.hal), yazi = $('konu').value.trim(), soz = SOZUM || (h && yazi !== H.k.ad ? yazi : ''), L = yerel(), eski = FORM && L.find(x => x.id === FORM && !x.silindi), r = { konu: h ? H.k.id : '', benzer: H.hal === 'yas' ? H.k.id : '', baska: H.baska?.id || '', konuAd: h ? H.k.ad : yazi, soz, kitle: K, duzey: D, not: $('not').value.trim(), t: Date.now(), durum: 'yeni' }
+  const id = eski ? FORM : 'y' + Date.now(); yerelYaz(eski ? L.map(x => x.id === id ? { ...x, ...r } : x) : [...L, { id, ...r }]); ISTEK = yerel(); FORM = id; listele(); return ISTEK.find(x => x.id === id)
+}
+const kaydedilemedi = (h) => { console.error(h); const S = $('sonuc'); S.replaceChildren(yap('b', '', 'Kaydedilemedi'), 'İstek bu Mac’e yazılamadı. Diskte yer açıp yeniden deneyin; yazdıklarınız duruyor.'); S.hidden = false; S.scrollIntoView({ block: 'center' }) }, formuBosalt = () => { $('konu').value = $('not').value = SOZUM = FORM = ''; ciz(); taslakYaz() }
+// kaydedilmiş isteğin konusu bugün hazır mı: kaydedildikten sonra hazırlanan konu da görülür. Kişinin "başka bir konu" dediği bir daha sorulmaz
+const istekKonusu = (r) => { const k = V.konular.find(x => x.id === r.konu && x.kitleler.includes(r.kitle)); if (k) return { hal: 'hazir', k }; const H = bul(r.konuAd || '', r.kitle); return ['hazir', 'benzer'].includes(H.hal) && r.baska !== H.k.id ? H : null }
+function hazirlatIstek(r, k) {
+  const G = V.kitleler[r.kitle], t = V.tahmin[`${k.id}|${r.kitle}`], Y = Object.keys(V.kitleler), n = Y.indexOf(r.kitle), komsu = t ? null : k.kitleler.map(y => ({ y, t: V.tahmin[`${k.id}|${y}`] })).find(x => x.t), d = UYG.konuDersi(k.id, r.kitle), duz = duzeyAdi(r)
+  return UYG.hazirla({ konu: k.id, kitle: r.kitle, duzey: r.duzey, soz: r.soz || r.konuAd, dilek: r.not || '' }, { ad: `${k.ad}, ${G.ad.toLocaleLowerCase('tr')}`, istek: r.id, tahmin: t || null, komsu: komsu ? { yas: yasAdi(komsu.y), dolar: komsu.t.dolar, buyuk: Y.indexOf(komsu.y) < n } : null, izin: k.izin || '', duzeyAd: duz ? `Konuyu ${{ yeni: G.hitap === 'sen' ? 'hiç görmedi' : 'hiç bilmiyor', biraz: 'biraz biliyor', is: G.hitap === 'sen' ? 'iyi biliyor' : 'işinde kullanıyor' }[r.duzey] || duz}` : '', rafta: d?.baslik || '' })
+}
+const hazirlat = (H) => { let r; try { r = istekYaz(H) } catch (h) { return kaydedilemedi(h) } sonucKapat(); taslakYaz(); return hazirlatIstek(r, H.k) }
+function sonraya(H) {
+  let r; try { r = istekYaz(H) } catch (h) { return kaydedilemedi(h) } const S = $('sonuc'), hazir = H.hal === 'hazir', b = yap('button', 'alt', hazir ? 'İsteklere bak' : 'Sözü kopyala'), ad = r.konuAd; S.replaceChildren(yap('b', '', `“${ad}” kaydedildi`))
+  if (hazir) { S.append('İstediğiniz zaman aşağıdaki listeden “Dersi hazırla”ya basın.', document.createElement('br'), b); b.onclick = () => { $('istekler').scrollIntoView({ block: 'center' }); $('istekler').querySelector('button')?.focus({ preventScroll: true }) } }
+  else { const o = yap('ol'); ['Aşağıdaki sözü kopyalayın.', `Claude’da, Teachmehow’u yaptığınız sohbete yapıştırın. ${SONRA[H.hal](H)}`, 'Ders bitince verdiği dosyayı Derslerim’deki “Ders dosyası ekle” ile ekleyin.'].forEach(s => o.append(yap('li', '', s))); S.append(o, b); b.onclick = () => kopyala(sozu(r), b) }
+  formuBosalt(); S.hidden = false; S.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); b.focus({ preventScroll: true })
+}
+// istek satırının düğmeleri: hazırlanan ya da duran istekte söz kopyalanmaz, istek kaldırılmaz; aynı ders iki kez ödenmesin
+function istekDugmeleri(r) {
+  const x = (ad, is, sinif = 'alt') => { const b = yap('button', sinif, ad); b.onclick = () => is(b); return b }, kaldir = x('Kaldır', () => geriAl('istekler', r.id, 'İstek kaldırıldı')), hazir = UYG.istegin(r.id), kosu = UYG.istekKosusu(r); if (hazir) return [x('Dersi aç', () => UYG.ac(hazir)), kaldir]
+  if (kosu && kosu.durum !== 'bitti') return [x('Rafta göster', () => UYG.hazirlaGoster(kosu))]; if (kosu) return [x('Rafta göster', () => UYG.hazirlaGoster(kosu)), kaldir]
+  const H = r.durum === 'bitti' ? null : istekKonusu(r); return H ? [x(H.hal === 'hazir' ? 'Dersi hazırla' : `Evet, “${H.k.ad}” dersini hazırla`, () => hazirlatIstek(r, H.k)), kaldir] : [x('Sözü kopyala', (b) => kopyala(sozu(r), b)), kaldir]
+}
+const uygOnunde = (r) => { const H = r.durum === 'bitti' || UYG.istegin(r.id) || UYG.istekKosusu(r) ? null : istekKonusu(r); return H ? H.hal === 'benzer' ? `Hazır olan “${H.k.ad}” konusu mu? Öyleyse hemen hazırlanabilir.` : '' : onunde({ ...r, benzer: r.baska ? '' : r.benzer }) }
+// ---- listeler
+// ---- çocuk örneğinin elle yapılan işi. Gerçek derste nesneler tutulup taşınır; burada dokunmak yeter
+const soyle = (don, iyi, soz) => { don.className = 'don' + (iyi ? ' iyi' : ''); don.textContent = soz; don.hidden = false }
+const ELLE = {
+  paylas(don) {
+    const d = yap('div', 'elle'), orta = yap('div', 'orta'), T = yap('div', 'tabaklar'), N = [0, 0, 0], AD = ['Ali', 'Ece', 'Can'], kac = () => 12 - N.reduce((a, b) => a + b, 0), diz = (e, n) => e.replaceChildren(...Array.from({ length: n }, () => yap('i')))
+    const goster = () => { diz(orta, kac()); [...T.children].forEach((b, i) => { diz(b.firstChild, N[i]); b.setAttribute('aria-label', `${AD[i]}, ${N[i]} kurabiye. Bir tane ver`) }); if (kac()) return don.hidden = true; const esit = N.every(n => n === 4); soyle(don, esit, esit ? 'Herkese 4 kurabiye düştü, hiç artmadı.' : `Kurabiyeler bitti ama tabaklarda ${N.join(', ')} tane var. Eşit değil.`); const g = yap('button', 'alt', 'Baştan dağıt'); g.onclick = () => { N.fill(0); goster(); T.firstChild.focus({ preventScroll: true }) }; don.append(document.createElement('br'), g) }
+    AD.forEach((ad, i) => { const b = yap('button', 'tabak'); b.append(yap('span'), yap('b', '', ad)); b.onclick = () => { if (kac()) { N[i]++; goster() } }; T.append(b) }); d.append(orta, T); goster(); return d
+  },
+  cember(don) {
+    const d = yap('div', 'elle'), S = [7, 6, 9, 8], sira = yap('p', 'sira'), C = yap('div', 'cember'), yer = (n) => (n % 2 ? 'A' : '') + (n % 3 ? '' : 'B') || 'dis', AD = { A: 'Yalnız sarı', AB: 'İkisinin ortası', B: 'Yalnız mavi', dis: 'Dışarısı' }, Y = {}; let i = 0
+    const goster = () => { sira.replaceChildren(...(S[i] ? [document.createTextNode('Sıradaki: '), yap('b', '', S[i])] : [document.createTextNode('Hepsi yerinde.')])) }
+    for (const k of ['A', 'AB', 'B', 'dis']) { const b = yap('button', 'b-' + k.toLowerCase(), k === 'dis' ? 'Dışarısı' : ''); b.setAttribute('aria-label', AD[k]); b.onclick = () => { const n = S[i]; if (!n) return; if (yer(n) !== k) return soyle(don, false, `${n} ${n % 2 ? 'tek' : 'çift'} bir sayı${n % 3 ? ' ve 3’ün katı değil' : ' ve 3’ün katı'}. Nereye girer?`); b.append(yap('b', '', n)); i++; goster(); S[i] ? don.hidden = true : soyle(don, true, '9 iki çemberin de içinde: hem tek hem 3’ün katı.') }; Y[k] = b; C.append(b) }
+    d.append(sira, C); goster(); return d
+  } }
+const DURUM = { yeni: 'Başlatılmadı', kaynak: 'Kaynağı aranıyor', hazirlaniyor: 'Hazırlanıyor', bitti: 'Ders hazır' }
+// daha başlamamış istek: konusu hazır değilse önce ne yapılacağı
+const onunde = (r) => { const k = V.konular.find(x => x.id === (r.konu || r.benzer)), G = V.kitleler[r.kitle], hazir = !!k && k.kitleler.includes(r.kitle); return !G || (r.durum || 'yeni') !== 'yeni' || UYG?.istegin(r.id) || (r.konu && hazir) ? '' : hazir ? `Hazır olan “${k.ad}” konusu mu, önce o sorulacak.` : `Önce kaynağı${G.oynatici === 'cocuk' && !k?.paket ? ' ve etkinlikleri' : ''} hazırlanacak.` }
+function listele() {
+  const I = $('istekler'), L = ISTEK.filter(r => !r.silindi).sort((a, b) => (b.t || 0) - (a.t || 0)); I.replaceChildren(...(L.length ? L.map(r => {
+    const d = yap('div', 'satir'), a = yap('div'), g = yap('div', 'dug'), u = yap('p', 'soluk'); a.append(yap('b', '', r.konuAd || 'Adsız istek')); u.append(yap('span', 'durum' + ((UYG ? UYG.istegin(r.id) : r.durum === 'bitti') ? ' hazir' : ''), UYG ? UYG.istekDurumu(r) : DURUM[r.durum] || r.durum || ''), `${V.kitleler[r.kitle]?.ad || r.kitle}, ${duzeyAdi(r)} · ${tarih(r.t || Date.now())}`); a.append(u); { const n = UYG ? uygOnunde(r) : onunde(r); if (n) a.append(yap('p', 'soluk', n)) } if (UYG && r.soz) a.append(yap('p', '', `Sizin sözünüz: “${r.soz}”`)); if (r.not) a.append(yap('p', '', r.not)); if (r.cevap) a.append(yap('p', '', r.cevap))
+    if (UYG) { d.dataset.istek = r.id; g.append(...istekDugmeleri(r)); d.append(a, g); return d }
+    if (/^https:\/\//.test(r.url || '')) { const x = yap('a', 'alt', 'Dersi aç'); x.href = r.url; g.append(x) } else { const k = yap('button', 'alt', 'Sözü kopyala'); k.onclick = () => kopyala(sozu(r), k); g.append(k) } const s = yap('button', 'alt', 'Kaldır'); s.onclick = () => geriAl('istekler', r.id, 'İstek kaldırıldı'); g.append(s); d.append(a, g); return d }) : [yap('p', 'bos', OKU.istekler || 'Henüz istek yok. Yukarıda kimin öğreneceğini seçip konuyu yazın, sonra kaydedin.')]))
+  const Q = GORUS.filter(g => !g.silindi).sort((a, b) => String(b.tarih).localeCompare(String(a.tarih))); $('gorusler').replaceChildren(...(Q.length ? Q.map(g => {
+    const d = yap('div', 'satir'), a = yap('div'), b = yap('button', 'alt', 'Kullanma'); a.append(yap('b', '', g.soz), yap('p', 'soluk', [g.ders, g.yer, V.kitleler[g.kitle]?.ad, g.tarih && tarih(g.tarih + 'T12:00:00')].filter(Boolean).join(' · '))); (Array.isArray(g.sonuc) ? g.sonuc : []).forEach(s => { const p = yap('p'); p.append(yap('span', 'durum', s.durum), (UYG && s.ders ? `“${s.ders}” dersi hazırlanırken: ` : '') + [s.ne, s.soz].filter(Boolean).join('. ')); a.append(p) }); b.onclick = () => geriAl('gorusler', g.id, 'Görüş kullanılmayacak'); if (g.cocuk) { a.append(yap('p', 'soluk', g.izin ? 'İzin verdiniz: sonraki dersler hazırlanırken kullanılır.' : 'Çocuğunuzun sözü bu cihazda durur; siz izin vermeden kullanılmaz.')); b.textContent = g.izin ? 'İzni geri al' : 'İzin ver'; b.onclick = () => degis('gorusler', g.id, { silindi: g.izin ? 'izin yok' : '' }) } d.append(a, b); return d }) : [yap('p', 'bos', OKU.gorusler || 'Henüz görüş yok. Derslerde "nasıldı?" sorusuna verilen cevaplar toplandıkça burada görünür.')]))
+  if (silinen) { const p = yap('p', 'bos'), b = yap('button', 'alt', 'Geri al'); p.append(silinen.soz + '. ', b); b.onclick = () => { const s = silinen; silinen = null; degis(s.yol, s.id, { silindi: '' }).catch(() => {}); listele() }; $(silinen.yol).prepend(p) }
+}
+const geriAl = (yol, id, soz) => { silinen = { yol, id, soz }; degis(yol, id, { silindi: 'kullanıcı kaldırdı' }).catch(() => { silinen = null; listele() }); listele() }
+// ---- yazılanlar yeni sürümde kaybolmasın
+const sicak = window.claude?.hot; sicak?.snapshot?.(() => ({ K, D, konu: $('konu').value, not: $('not').value })); const basla = (d) => { if (d?.K && V.kitleler[d.K]) K = d.K; if (d?.D && V.duzeyler[d.D]) D = d.D; if (d?.konu) $('konu').value = d.konu; if (d?.not) $('not').value = d.not; if (UYG && d) { SOZUM = d.sozum || ''; FORM = d.istek || '' } ciz() }; let taslak = null; if (UYG) { try { taslak = JSON.parse(localStorage.getItem(TASLAK)) } catch {} addEventListener('pagehide', taslakYaz); addEventListener('raf', () => { GORUS = UYG.gorusler(); ISTEK = yerel(); ciz(); listele() }); addEventListener('hazirlama', () => { for (const e of document.querySelectorAll('#istekler [data-istek]')) { const r = ISTEK.find(x => x.id === e.dataset.istek), y = e.querySelector('.durum'), t = r && UYG.istekDurumu(r); if (t && y.textContent !== t) y.textContent = t } }); addEventListener('basladi', (e) => { if (e.detail === FORM) formuBosalt() })
+  $('istekaciklama').textContent = 'Hazır konularda “Dersi hazırla”ya basın; tutarını görür, sınırı siz yazarsınız. Öteki konularda önce kaynak hazırlanmalı: sözü kopyalayıp Claude’da, Teachmehow’u yaptığınız sohbete yapıştırın.' }
+sicak?.ready ? sicak.ready(basla) : basla(taslak || sicak?.data)
+ISTEK = yerel(); if (UYG) GORUS = UYG.gorusler(); listele()
+;(async () => {
+  if (!window.claude?.use) return; OKU.istekler = OKU.gorusler = 'Okunuyor…'; listele(); let d; try { d = await window.claude.use('db') } catch { d = null } if (!d) { OKU.istekler = OKU.gorusler = ''; return listele() }
+  db = d
+  const dinle = (ad, f) => { const z = setTimeout(() => { OKU[ad] = 'Şu an okunamıyor. Bağlantı gelince kendiliğinden görünür.'; listele() }, 10000), bitti = () => { clearTimeout(z); OKU[ad] = '' }; db.collection(ad).onSnapshot(s => { f(s.docs.map(d => ({ ...d.data(), id: d.id }))); if (!s.metadata?.fromCache || s.docs.length) bitti(); listele() }, () => { bitti(); OKU[ad] = 'Okunamadı. Sayfayı yeniden açın.'; listele() }) }
+  dinle('istekler', L => { ISTEK = [...L, ...yerel().filter(x => !L.some(y => y.id === x.id))] }); dinle('gorusler', L => { GORUS = L }); tasi()
+})()
+}
+</script>
+</body>
+</html>

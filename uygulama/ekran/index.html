@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Teachmehow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="yazi/yazi.css">
+<link rel="stylesheet" href="raf.css">
+<link rel="stylesheet" href="ses.css">
+<link rel="stylesheet" href="claude.css">
+<link rel="stylesheet" href="kunye-penceresi.css">
+<link rel="stylesheet" href="hazirla.css">
+</head>
+<body>
+<header id="cubuk" data-tauri-drag-region="deep"><button id="don" type="button" hidden>Derslerim</button><b id="ad">Teachmehow</b><button id="hazirac" type="button" hidden></button><button id="claudeac" type="button">Claude</button><button id="sesac" type="button">Seslendirme</button><button id="dosya" type="button" aria-label="Ders dosyası ekle">Ders <span>dosyası </span>ekle</button><button id="kunyeac" type="button" hidden>Künye</button><button id="kaldir" type="button" hidden>Raftan kaldır</button></header>
+<main id="raf"><h1>Derslerim</h1><section id="hazirlanan" aria-label="Hazırlanan dersler" hidden></section><div id="duvar"></div><section id="kaldirilan" aria-label="Raftan kaldırdıklarınız" hidden></section></main>
+<main id="ses" hidden></main>
+<main id="baglanti" hidden></main>
+<dialog id="secim"></dialog>
+<dialog id="kunyepen"></dialog>
+<dialog id="hazirpen"></dialog>
+<dialog id="kapanpen"></dialog>
+<div id="cerceve" hidden></div>
+<div id="haber" role="status" hidden></div>
+<div id="hazirsoz" role="status"></div>
+<div id="birak" hidden><p>Bırakın, dosyaya bakalım</p></div>
+<input id="secici" type="file" accept=".ders" hidden>
+<script src="kayit.js"></script><script src="seslik.js"></script><script src="cizim-kurali.js"></script><script src="kunye.js"></script><script src="kunye-penceresi.js"></script><script src="parca.js"></script><script src="ses.js"></script><script src="claude.js"></script><script src="hazirla.js"></script><script src="raf.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+// Konuya özel hazır canlandırmalar. yatay-yanma: ölçek gerçektir: numune 356 mm, ilk ölçüm noktası 38 mm, son nokta 254 mm sonra.
+Etkinlik.deney = function (a, q, kabuk) {
+  const N = q.deney.numuneler, el = yap('div', 'deney'), MM = 2.3, X0 = 92, UC = 38, SON = 292, BOY = 356, az = matchMedia('(prefers-reduced-motion:reduce)').matches, x = (mm) => X0 + mm * MM
+  const hiz = (n) => n.sure_sn > 0 ? 60 * 254 / n.sure_sn : null, H = N.map(hiz), varan = H.filter(v => v != null), enk = Math.max(...varan), ort = varan.reduce((s, v) => s + v, 0) / varan.length
+  const sahne = yap('div', 'ocak')
+  sahne.innerHTML = `<svg viewBox="0 0 1000 300" role="img" aria-label="Yatay yanma düzeneği: numune U biçimli tutucuda yatay duruyor, alev serbest uçtan ilerliyor">
+<rect x="22" y="26" width="956" height="224" rx="10" fill="#e9ecec" stroke="#17130f" stroke-width="4"/><path d="M40 250h920" stroke="#6d777a" stroke-width="4" stroke-dasharray="16 12"/>
+<path d="M${x(4)} 128H${x(BOY) + 16}V154H${x(4)}" fill="none" stroke="#6d777a" stroke-width="9" stroke-linejoin="round"/>
+<rect x="${X0}" y="133" width="${BOY * MM}" height="16" rx="2" fill="#fff" stroke="#17130f" stroke-width="3"/><rect id="yanik" x="${X0}" y="133" width="0" height="16" fill="#17130f"/>
+${[UC, SON].map(m => `<path d="M${x(m)} 104v26M${x(m)} 152v26" stroke="#0a57d0" stroke-width="4" stroke-linecap="round"/><text x="${x(m)}" y="94" text-anchor="middle" class="ol">${m === UC ? 'ilk ölçüm noktası' : 'son ölçüm noktası'}</text>`).join('')}
+<path d="M${x(UC)} 196H${x(SON)}M${x(UC)} 188v16M${x(SON)} 188v16" stroke="#17130f" stroke-width="2.5"/><text x="${(x(UC) + x(SON)) / 2}" y="220" text-anchor="middle" class="ol">254 mm</text>
+<g id="bek"><rect x="${X0 - 11}" y="188" width="22" height="62" fill="#6d777a" stroke="#17130f" stroke-width="3"/><path id="bekalev" d="M${X0} 150c9 14 12 24 0 38c-12-14-9-24 0-38z" fill="#0a57d0" opacity="0"/></g>
+<g id="alev" opacity="0"><g class="titrek"><path d="M0 0c16-14 20-34 6-62c-4 14-12 16-14 28c-4-6-4-12-3-18c-14 18-14 40 11 52z" fill="#ff5a1f"/><path d="M1 0c8-8 10-18 2-32c-3 9-9 10-9 20c0 6 3 10 7 12z" fill="#ffc247"/></g></g></svg>`
+  const kron = yap('div', 'kron'), kd = yap('b', '', '0'), dg = yap('button', 'ikinci', 'Numuneyi yak'), hep = yap('button', 'baglanti', 'Kalanını hızlıca yak'); kron.append(yap('span', '', 'Kronometre'), kd, yap('span', '', 'saniye'), dg, hep)
+  const tb = yap('table', 'sonuc'); tb.innerHTML = '<thead><tr><th>Numune</th><th>Yanan mesafe</th><th>Süre</th><th>Sonuç</th></tr></thead>'; const g = yap('tbody'); tb.append(g); const R = N.map(n => { const r = yap('tr'); [n.ad, '', '', ''].forEach(t => r.append(yap('td', '', t))); g.append(r); return r }); el.append(sahne, kron, tb)
+  const $ = (s) => sahne.querySelector(s), alev = $('#alev'), yanik = $('#yanik'); let sira = 0, suruyor = false, iptal = false
+  const yerles = (mm) => { yanik.setAttribute('width', Math.max(0, mm * MM)); alev.setAttribute('transform', `translate(${x(mm)} 133)`) }
+  async function yak(ms) {
+    if (suruyor || sira >= N.length) return; suruyor = true; dg.disabled = hep.disabled = true; const n = N[sira], r = R[sira]; r.classList.add('simdi'); const dur = n.sure_sn > 0 ? SON : UC + n.sondu_mm, top = n.sure_sn > 0 ? n.sure_sn : n.sondu_mm * 1.1
+    kd.textContent = '0'; yerles(0); if (!az && ms) { $('#bekalev').setAttribute('opacity', 1); await bek(ms * .16); alev.setAttribute('opacity', 1); $('#bekalev').setAttribute('opacity', 0); await kare(ms * .2, t => yerles(UC * t)); await kare(ms * .7, t => { yerles(UC + (dur - UC) * t); kd.textContent = Math.round(top * t) }); if (n.sure_sn <= 0) { alev.setAttribute('opacity', 0); await bek(ms * .1) } }
+    if (iptal) return; yerles(dur); kd.textContent = n.sure_sn > 0 ? yazSayi(n.sure_sn, 1) : '–'; alev.setAttribute('opacity', 0)
+    r.children[1].textContent = (n.sure_sn > 0 ? 254 : n.sondu_mm) + ' mm'; r.children[2].textContent = n.sure_sn > 0 ? yazSayi(n.sure_sn, 1) + ' s' : '–'; r.children[3].textContent = n.sure_sn > 0 ? 'son noktaya vardı' : 'son noktadan önce söndü'; r.classList.remove('simdi'); r.classList.add('oldu'); sira++; suruyor = false; dg.disabled = hep.disabled = false
+    if (sira === N.length) { kron.replaceWith(soru); s.odak(); kabuk.hazir() } else dg.textContent = `${sira + 1}. numuneyi yak`
+  }
+  const bek = (ms) => new Promise(r => setTimeout(r, ms)), kare = (ms, f) => new Promise(r => { const t0 = performance.now(), k = () => { const t = Math.min(1, (performance.now() - t0) / ms); f(t); if (t < 1 && !iptal) (document.hidden ? setTimeout(k, 30) : requestAnimationFrame(k)); else r() }; k() })
+  dg.onclick = () => yak(3000); hep.onclick = async () => { if (suruyor) return; while (sira < N.length && !iptal) await yak(700) }
+  const soru = yap('div', 'karar'), s = sayiAlani(enk, 'mm/dk', a.cozum, [{ deger: ort, not: 'Bu, sonuçların ortalaması. Değerlendirmeye hangi sonucun esas alındığını ' + hit('düşünün.', 'düşün.') }, { deger: Math.min(...varan), not: 'Bu, en yavaş yanan numunenin hızı. En kötü sonuç hangisi?' }]); soru.append(yap('p', 'altsoru', 'Değerlendirmeye esas alınacak yanma hızı kaç mm/dk?'), s.el)
+  const K = Etkinlik.sec(a, q, kabuk), F = [{ ...s.faz, hazir: () => sira === N.length && s.faz.hazir(), get azNot() { return sira < N.length ? hit('Önce beş numuneyi yakın, sonra hızı yazın.', 'Önce beş numuneyi yak, sonra hızı yaz.') : hit('Hızı yalnızca sayı olarak yazın, örneğin 95,4.', 'Hızı yalnızca sayı olarak yaz, örneğin 95,4.') } }]; if (a.secenekler.length) F.push({ ...K.fazlar[0], ac() { const d = yap('div', 'karar'); d.append(yap('p', 'altsoru', 'Bu malzeme yatay yanma deneyini geçer mi?'), K.el); el.append(d); d.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }) } })
+  yerles(0); return { el, fazlar: F, tus: (n) => { if (kabuk.faz() === 1) K.tus(n) }, bosluk: () => dg.isConnected && dg.click(), odak: () => dg.focus(), sok: () => { iptal = true }, hepsi: async () => { if (suruyor) return; while (sira < N.length && !iptal) await yak(0) }, dogru: enk, giris: s.giris }
+}

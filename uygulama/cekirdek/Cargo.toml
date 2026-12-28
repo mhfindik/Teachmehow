@@ -1,0 +1,41 @@
+[package]
+name = "teachmehow"
+version = "0.4.0"
+description = "Teachmehow: Claude ile hazırlanan dersler"
+edition = "2021"
+publish = false
+
+[lib]
+name = "teachmehow_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+
+# seslendirme ve Claude (ag.rs): Mac'in kendi ağ katmanı; ders hazırlanırken uyumasın (hazirla.rs); ders imzası (imza.rs): Mac'in kendi şifreleme katmanı. Paketler zaten Tauri'yle geliyordu
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+block2 = "0.6"
+core-foundation = "0.10"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "block2", "NSData", "NSDictionary", "NSError", "NSHTTPCookieStorage", "NSOperation", "NSProcessInfo", "NSString", "NSURL", "NSURLCache", "NSURLRequest", "NSURLResponse", "NSURLSession"] }
+
+[features]
+# yayın derlemesi: ekran dosyaları programın içine gömülür
+yayin = ["tauri/custom-protocol"]
+# yalnız sınama derlemesinde: uygulama, verilen betiği kendi penceresinde çalıştırıp sonucu dosyaya yazar
+sina = []
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 4
+# panic = "abort" yazılmaz: sayfanın süreci ölürken sistem hata atar (NSException), wry onu yakalar; abort ile yakalanamaz ve ders okunurken bütün uygulama kapanırdı
+strip = true

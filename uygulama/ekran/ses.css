@@ -1,0 +1,68 @@
+/* Seslendirme ve Claude ekranları (Claude'a özgü olan claude.css'te): raftaki duvarın dili. Renk, sesin kime okuduğunu söyler; seçili olan mürekkep doludur. */
+:is(#ses,#baglanti){--kenar:clamp(16px,2.6vw,36px)}
+:is(#ses,#baglanti) h2,#secim h2{font:700 34px/1 "Barlow Condensed",sans-serif;margin:0;letter-spacing:-.004em;text-wrap:balance}
+:is(#ses,#baglanti) p{margin:0;max-width:68ch;text-wrap:pretty}
+:is(#ses,#baglanti) :is(button,input):focus-visible,#secim :is(button,input):focus-visible{outline:3px solid currentColor;outline-offset:-7px}
+:is(#ses,#baglanti) button:disabled,#secim button:disabled{opacity:.55;cursor:default}
+/* ---- düğmeler */
+:is(#ses,#baglanti) .dolu,#secim .dolu{background:var(--yazi);color:var(--zemin);min-height:48px;padding:0 22px;font:700 21px/1 "Barlow Condensed",sans-serif;text-align:center;white-space:nowrap}
+:is(#ses,#baglanti) .cizgili{border:3px solid currentColor;min-height:48px;padding:0 20px;font:700 21px/1 "Barlow Condensed",sans-serif;text-align:center;white-space:nowrap}
+:is(#ses,#baglanti) .ince{color:var(--soluk);font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+:is(#ses,#baglanti) :is(.dolu,.cizgili,.ince):hover:enabled,#secim .dolu:hover:enabled{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+:is(#ses,#baglanti) .cal,#secim .ornek{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:48px;font-weight:700}
+:is(#ses,#baglanti) .cal::before,#secim .ornek::before{content:"";width:0;height:0;flex:none;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor}
+:is(#ses,#baglanti) .cal[data-calan=caliyor]::before,#secim .ornek[data-calan=caliyor]::before{width:13px;height:14px;border:0;background:currentColor}
+:is(#ses,#baglanti) .cal[data-calan=bekle]::before,#secim .ornek[data-calan=bekle]::before{width:14px;height:14px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:don 1s linear infinite}
+@keyframes don{to{transform:rotate(1turn)}}
+/* ---- kim okusun: iki büyük seçenek */
+.okuyan{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--cizgi);border-bottom:4px solid var(--cizgi)}
+.okuyan .secenek{background:var(--zemin);display:grid;align-content:start;justify-items:start;gap:14px;padding:24px var(--kenar) 24px;min-height:clamp(170px,26vh,230px)}
+.okuyan .secenek b{font:700 clamp(46px,calc(7.4vw/var(--yakin)),104px)/.84 "Barlow Condensed",sans-serif;letter-spacing:-.015em}
+.okuyan .secenek span{font-size:18px;max-width:44ch;text-wrap:pretty}
+.okuyan .secenek[aria-checked=true]{background:var(--yazi);color:var(--zemin)}
+.secenek::before{content:"";box-sizing:border-box;width:24px;height:24px;border:4px solid currentColor;border-radius:50%;flex:none}
+.secenek[aria-checked=true]::before{background:radial-gradient(circle,currentColor 4.5px,transparent 5.5px)}
+.secenek:not([aria-checked=true]):hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+/* ---- ince şerit: Mac'in sesi ya da hesabın durumu */
+.serit{display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px;padding:16px var(--kenar);border-bottom:4px solid var(--cizgi);min-height:92px}
+.serit>div:first-child{flex:1 1 320px}.serit>div>b{font-size:19px}
+.kalite{display:flex;flex-wrap:wrap;gap:8px 28px}
+.kalite .secenek{display:grid;grid-template-columns:24px auto;gap:0 12px;align-items:center;min-height:48px}
+.kalite .secenek::before{grid-row:1/3;width:22px;height:22px}.kalite b{font-size:17px;line-height:1.2}.kalite span{font-size:15px;color:var(--soluk);line-height:1.2}
+.kalite .secenek:hover b{text-decoration-thickness:2px;text-underline-offset:4px}
+/* ---- bağlama: iki adım */
+.baglama{border-bottom:4px solid var(--cizgi)}
+.baglama ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--cizgi);counter-reset:n}
+.baglama li{background:var(--zemin);padding:26px var(--kenar) 30px;counter-increment:n;display:grid;align-content:start;justify-items:start;gap:14px}
+.baglama h2::before{content:counter(n) ". "}
+.baglama form{display:grid;gap:10px;width:100%;max-width:560px}.baglama label{font-weight:600}
+.yaz{display:flex}.yaz input::placeholder,.suz input::placeholder{color:var(--soluk);opacity:1}.yaz input{flex:1;font:500 18px/1 Barlow,sans-serif;color:inherit;background:transparent;border:3px solid currentColor;border-right:0;border-radius:0;height:52px;padding:0 14px}.yaz .dolu{min-height:52px}
+.kusur{font-weight:600}.kusur:empty{display:none}.kusur:not(:empty)::before{content:"";display:inline-block;width:12px;height:12px;background:#ff5a1f;margin-right:9px}
+.not,.baglama li>p{color:var(--soluk)}.serit .kusur{margin-top:4px!important}
+/* ---- her yaşa bir ses */
+.yaslar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#17130f;border-bottom:4px solid #17130f;color:#17130f}
+.yaslar article{background:var(--renk);display:grid;grid-template-rows:auto auto 1fr auto;padding:20px clamp(14px,1.7vw,24px) 0;min-height:272px}
+.yaslar h2{font-size:clamp(34px,calc(3.5vw/var(--yakin)),50px)!important;margin-bottom:26px!important}.yaslar b{font-size:20px;line-height:1.2;overflow-wrap:anywhere}.yaslar p{font-size:16px;padding-top:3px}
+.dz{display:flex;flex-wrap:wrap;margin:18px calc(-1*clamp(14px,1.7vw,24px)) 0;border-top:4px solid #17130f;background:#17130f;gap:0 4px}
+.dz button{flex:1 1 auto;min-height:56px;padding:0 14px;font-weight:700;text-align:center;background:var(--renk);white-space:nowrap}.dz button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.dz button:only-child{background:light-dark(#17130f,#f6f1ea);color:light-dark(#fff,#17130f)}
+/* ---- dersi şimdiden seslendirmek */
+.seslenen{padding:34px var(--kenar) 10px;display:grid;gap:12px}.seslenen>p{color:var(--soluk)}
+.liste{overflow:hidden;display:grid;gap:4px;margin-top:12px;background:var(--cizgi);border-block:4px solid var(--cizgi)}
+.liste .ders{margin-right:-1px;background:var(--zemin);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 190px;align-items:center;gap:6px 28px;padding:12px 0 12px 18px;border-left:12px solid var(--renk);min-height:78px}
+.liste b{display:block;font-size:18px;line-height:1.25}.liste span{color:var(--soluk)}.liste .hal{color:var(--yazi);display:block;font-variant-numeric:tabular-nums;font-size:16px;line-height:1.35;min-height:0}
+.dip{padding:20px var(--kenar) 44px;display:grid;gap:4px;justify-items:start;color:var(--soluk)}
+/* ---- ses seçme penceresi */
+#secim{border:4px solid var(--yazi);padding:0;background:var(--zemin);color:var(--yazi);width:min(780px,calc(100vw - 32px));max-width:none;height:min(780px,calc(100vh - 64px));max-height:none;flex-direction:column;overflow:hidden}
+#secim[open]{display:flex}#secim::backdrop{background:rgb(23 19 15/.62)}
+#secim header{background:var(--renk);color:#17130f;display:flex;align-items:stretch;justify-content:space-between;border-bottom:4px solid #17130f;flex:none}#secim h2{font-size:38px;padding:18px 24px 16px;outline:0}#secim header button{padding:0 24px;font-weight:700;border-left:4px solid #17130f}
+.suz{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 24px 0;align-items:center;flex:none}.suz input{flex:1 1 150px;font:500 17px/1 Barlow,sans-serif;height:44px;border:3px solid currentColor;border-radius:0;background:transparent;color:inherit;padding:0 12px;appearance:none}
+.sekme{display:flex}.sekme button{min-height:44px;padding:0 14px;font-weight:600;border:3px solid currentColor}.sekme button+button{border-left:0}.sekme button[aria-pressed=true]{background:var(--yazi);color:var(--zemin);border-color:var(--yazi)}
+.durum{margin:0;padding:12px 24px 14px;color:var(--soluk);flex:none;text-wrap:pretty}
+#secim ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1;border-top:4px solid var(--cizgi);overscroll-behavior:contain}
+#secim li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:8px 24px 8px 14px;min-height:68px}#secim li+li{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+#secim li b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}#secim li span{color:var(--soluk);font-size:16px}#secim .ornek{width:52px;height:52px}#secim li.daha{display:flex;justify-content:center;padding:14px}#secim li .dolu{min-width:104px;border:3px solid var(--yazi)}#secim li .dolu[data-secili]{background:transparent;color:inherit}
+@media(max-width:1000px){.yaslar{grid-template-columns:1fr 1fr}.yaslar article{min-height:232px}.liste .ders{grid-template-columns:minmax(0,1fr) auto}.liste .hal{grid-column:1;grid-row:2}.liste .ders button{grid-row:1/3;grid-column:2}}
+@media(max-width:700px){.okuyan,.baglama ol{grid-template-columns:1fr}.okuyan .secenek{min-height:0;grid-template-columns:24px 1fr;gap:6px 16px;align-items:center;padding-block:18px}.okuyan .secenek span{grid-column:2;font-size:16px}:is(#sesac,#claudeac){padding-inline:8px!important}.suz,.durum{padding-inline:16px}#secim h2{font-size:30px;padding-inline:16px}#secim li{padding-inline:6px 16px}}
+@media(max-width:480px){.yaslar{grid-template-columns:1fr}.yaslar article{min-height:0}.yaslar h2{margin-bottom:12px!important}}
+@media(prefers-reduced-motion:reduce){:is(#ses,#baglanti) .cal::before,#secim .ornek::before{animation:none!important}}

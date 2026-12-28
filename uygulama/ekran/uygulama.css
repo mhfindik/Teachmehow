@@ -1,0 +1,8 @@
+/* Oynatıcı ve istek ekranı uygulamanın içindeyken: dersin adı pencere çubuğunda durur, sayfada bir daha yazılmaz */
+.uygulamada #ust #ad,.uygulamada #marka{display:none}
+.uygulamada #marka+h1{margin-top:0}
+/* soru panelinde uygulamanın eklediği iki şey (kopru.js) */
+#psoru>.sessiz+button{margin-top:14px}#psoru>.harcanan{margin-top:12px;font-size:15px}
+/* ders isteme ekranında uygulamanın eklediği düğmeler (panel.html, uygulama bölümü) */
+#isler{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}#isler .iki{border:2px solid var(--ink);border-radius:8px;min-height:54px;padding:0 22px;font-weight:700;font-size:19px}#isler .iki:disabled,#isler .alt:disabled{opacity:.45}#isler .ana,#isler .iki{padding-block:8px;line-height:1.25}
+.satir .dug .alt{text-align:end}@media(max-width:520px){.satir .dug .alt{text-align:start}}
